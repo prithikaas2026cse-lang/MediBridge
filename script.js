@@ -278,3 +278,192 @@ function generateHealthQR() {
 
     message.textContent = "Your demonstration QR code is ready!";
 }
+
+function prepareDoctorSummary() {
+    const patient = document.getElementById("patientName").value.trim();
+    const doctor = document.getElementById("doctorName").value.trim();
+    const reason = document.getElementById("visitReason").value.trim();
+
+    const blood = document.getElementById("bloodReport").checked;
+    const scan = document.getElementById("scanReport").checked;
+    const prescription = document.getElementById("prescription").checked;
+
+    const output = document.getElementById("doctorSummary");
+
+    if (patient === "" || doctor === "" || reason === "") {
+        output.textContent = "Please fill in all details.";
+        return;
+    }
+
+    let selectedRecords = [];
+
+    if (blood) selectedRecords.push("Blood Test Report");
+    if (scan) selectedRecords.push("Scan Report");
+    if (prescription) selectedRecords.push("Prescription Report");
+
+    if (selectedRecords.length === 0) {
+        output.textContent = "Please select at least one record.";
+        return;
+    }
+
+    output.innerHTML = `
+        <div class="record-card">
+            <h3>Doctor Visit Summary</h3>
+            <p>Patient: ${escapeHTML(patient)}</p>
+            <p>Doctor: ${escapeHTML(doctor)}</p>
+            <p>Reason: ${escapeHTML(reason)}</p>
+            <h4>Selected Records</h4>
+            <p>${selectedRecords.map(escapeHTML).join(", ")}</p>
+            <p>Status: Summary prepared successfully.</p>
+        </div>
+    `;
+}
+
+function escapeHTML(value) {
+    return value.replace(/[&<>"']/g, function(char) {
+        return {
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#39;"
+        }[char];
+    });
+}
+
+function saveEmergencyInfo() {
+    const name = document.getElementById("emergencyName").value.trim();
+    const contact = document.getElementById("emergencyContact").value.trim();
+    const phone = document.getElementById("emergencyPhone").value.trim();
+    const notes = document.getElementById("emergencyNotes").value.trim();
+
+    const result = document.getElementById("emergencyResult");
+
+    if (name === "" || contact === "" || phone === "") {
+        result.textContent = "Please complete the required fields.";
+        return;
+    }
+
+    result.innerHTML = `
+        <div class="record-card">
+            <h3>Emergency Summary</h3>
+            <p>Patient Name: ${escapeHTML(name)}</p>
+            <p>Emergency Contact: ${escapeHTML(contact)}</p>
+            <p>Contact Number: ${escapeHTML(phone)}</p>
+            <p>Medical Notes: ${escapeHTML(notes || "Not provided")}</p>
+            <p>Status: Summary prepared successfully.</p>
+        </div>
+    `;
+}
+
+let familyMembers = [];
+
+function addFamilyMember() {
+
+    const name = document.getElementById("familyName").value.trim();
+    const relation = document.getElementById("familyRelation").value;
+    const list = document.getElementById("familyList");
+
+    if (name === "" || relation === "") {
+        alert("Please enter the name and select a relationship.");
+        return;
+    }
+
+    familyMembers.push({
+        name: name,
+        relation: relation
+    });
+
+    list.innerHTML = "";
+
+    familyMembers.forEach(function(member) {
+
+        const card = document.createElement("div");
+        card.className = "record-card";
+
+        const heading = document.createElement("h3");
+        heading.textContent = member.name;
+
+        const details = document.createElement("p");
+        details.textContent = "Relationship: " + member.relation;
+
+        card.appendChild(heading);
+        card.appendChild(details);
+
+        list.appendChild(card);
+    });
+
+    document.getElementById("familyName").value = "";
+    document.getElementById("familyRelation").value = "";
+}
+let timelineEvents = [];
+
+function addTimelineEvent() {
+    const title = document.getElementById("timelineTitle").value.trim();
+    const date = document.getElementById("timelineDate").value;
+    const description = document.getElementById("timelineDescription").value.trim();
+
+    const list = document.getElementById("timelineList");
+
+    if (title === "" || date === "") {
+        alert("Please enter the event title and date.");
+        return;
+    }
+
+    timelineEvents.push({
+        title: title,
+        date: date,
+        description: description
+    });
+
+    timelineEvents.sort(function(a, b) {
+        return new Date(b.date) - new Date(a.date);
+    });
+
+    list.innerHTML = "";
+
+    timelineEvents.forEach(function(event) {
+        const card = document.createElement("div");
+        card.className = "record-card";
+
+        const heading = document.createElement("h3");
+        heading.textContent = event.title;
+
+        const eventDate = document.createElement("p");
+        eventDate.textContent = "Date: " + event.date;
+
+        const details = document.createElement("p");
+        details.textContent = event.description || "No description provided.";
+
+        card.appendChild(heading);
+        card.appendChild(eventDate);
+        card.appendChild(details);
+
+        list.appendChild(card);
+    });
+
+    document.getElementById("timelineTitle").value = "";
+    document.getElementById("timelineDate").value = "";
+    document.getElementById("timelineDescription").value = "";
+}
+function addDemoNotification() {
+    const list = document.getElementById("notificationList");
+
+    const card = document.createElement("div");
+    card.className = "record-card";
+
+    const heading = document.createElement("h3");
+    heading.textContent = "New Activity";
+
+    const message = document.createElement("p");
+    message.textContent = "Your MediBridge dashboard has a new demo update.";
+
+    const time = document.createElement("p");
+    time.textContent = "Just now";
+
+    card.appendChild(heading);
+    card.appendChild(message);
+    card.appendChild(time);
+
+    list.prepend(card);
+}
