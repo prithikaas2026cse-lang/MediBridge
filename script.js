@@ -268,7 +268,7 @@ function generateHealthQR() {
     }
 
     const demoLink = "https://prithikaas2026cse-lang.github.io/MediBridge/demo-health-access.html";
-
+console.log("QR destination:", demoLink);
     new QRCode(qrBox, {
         text: demoLink,
         width: 160,
