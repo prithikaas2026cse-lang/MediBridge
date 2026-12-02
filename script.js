@@ -263,12 +263,11 @@ function generateHealthQR() {
     qrBox.innerHTML = "";
 
     if (typeof QRCode === "undefined") {
-        message.textContent = "QR library could not load. Check your internet connection.";
+        message.textContent = "QR library could not load.";
         return;
     }
 
-    // Demo QR only: contains no personal or medical information.
-    const demoLink = window.location.origin + "/demo-health-access.html";
+    const demoLink = "https://prithikaas2026cse-lang.github.io/MediBridge/demo-health-access.html";
 
     new QRCode(qrBox, {
         text: demoLink,
