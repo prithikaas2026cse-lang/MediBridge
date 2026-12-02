@@ -1,0 +1,372 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patient Dashboard - MediBridge</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body class="dashboard-body">
+
+    <div class="dashboard-layout">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+
+            <a href="index.html" class="brand dashboard-brand">
+                <span class="brand-icon">✚</span>
+                Medi<span>Bridge</span>
+            </a>
+
+            <p class="menu-heading">MAIN MENU</p>
+
+            <nav class="side-menu">
+                <a href="#overview" class="side-link active">
+                    <span>▦</span> Overview
+                </a>
+
+                <a href="#records" class="side-link">
+                    <span>📁</span> My Health Records
+                </a>
+
+                <a href="#finder" class="side-link">
+                    <span>⌕</span> Smart Record Finder
+                </a>
+
+                <a href="#qr" class="side-link">
+                    <span>▦</span> My Health QR
+                </a>
+
+                <a href="#doctor" class="side-link">
+                    <span>⚕</span> Doctor Connect
+                </a>
+
+                <a href="#emergency" class="side-link">
+                    <span>♡</span> Emergency Mode
+                </a>
+
+                <a href="#family" class="side-link">
+                    <span>♧</span> Family Health
+                </a>
+
+                <a href="#timeline" class="side-link">
+                    <span>◷</span> Medical Timeline
+                </a>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <a href="#settings" class="side-link">
+                    <span>⚙</span> Settings
+                </a>
+
+                <a href="index.html" class="side-link logout-link">
+                    <span>↪</span> Logout
+                </a>
+            </div>
+
+        </aside>
+
+        <!-- MAIN CONTENT -->
+        <main class="dashboard-main">
+
+            <!-- TOP BAR -->
+            <header class="dashboard-topbar">
+                <div>
+                    <h2>Patient Dashboard</h2>
+                    <p>Your personal health space</p>
+                </div>
+
+                <div class="topbar-actions">
+                    <button class="notification-button"
+                        onclick="showNotifications()">
+                        ♧ <span class="notification-dot"></span>
+                    </button>
+
+                    <div class="profile-mini">
+                        <div class="profile-avatar">P</div>
+                        <div>
+                            <strong>Patient</strong>
+                            <small>My Account</small>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- OVERVIEW -->
+            <section class="dashboard-welcome" id="overview">
+                <div>
+                    <span class="dashboard-label">YOUR HEALTH OVERVIEW</span>
+                    <h1>Welcome to MediBridge! 👋</h1>
+                    <p>
+                        Manage your medical records, find important
+                        information and stay connected with your doctor.
+                    </p>
+                </div>
+
+                <div class="welcome-icon">♡</div>
+            </section>
+
+            <!-- QUICK STATS -->
+            <section class="dashboard-stats">
+
+                <div class="stat-card">
+                    <div class="stat-icon blue">📁</div>
+                    <div>
+                        <p>Total Records</p>
+                        <h2>08</h2>
+                        <small>Your uploaded documents</small>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon green">⚕</div>
+                    <div>
+                        <p>Shared Records</p>
+                        <h2>02</h2>
+                        <small>Records shared by you</small>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon purple">♡</div>
+                    <div>
+                        <p>Family Members</p>
+                        <h2>03</h2>
+                        <small>Profiles in your circle</small>
+                    </div>
+                </div>
+
+            </section>
+
+            <!-- QUICK ACCESS -->
+            <section class="dashboard-section">
+                <div class="section-title">
+                    <div>
+                        <h2>Quick Access</h2>
+                        <p>Frequently used health services</p>
+                    </div>
+                </div>
+
+                <div class="quick-grid">
+
+                    <a href="#records" class="quick-card">
+                        <span class="quick-icon">📂</span>
+                        <strong>My Records</strong>
+                        <small>View medical files</small>
+                    </a>
+
+                    <a href="#finder" class="quick-card">
+                        <span class="quick-icon">🔎</span>
+                        <strong>Smart Finder</strong>
+                        <small>Search your reports</small>
+                    </a>
+
+                    <a href="#qr" class="quick-card">
+                        <span class="quick-icon">▦</span>
+                        <strong>My Health QR</strong>
+                        <small>Digital health access</small>
+                    </a>
+
+                    <a href="#emergency" class="quick-card">
+                        <span class="quick-icon">♡</span>
+                        <strong>Emergency Mode</strong>
+                        <small>Essential information</small>
+                    </a>
+
+                </div>
+            </section>
+
+            <!-- RECENT RECORDS -->
+            <section class="dashboard-section" id="records">
+                <div class="section-title">
+                    <div>
+                        <h2>Recent Medical Records</h2>
+                        <div id="uploadedRecords"></div>
+                        <p>Your latest uploaded documents</p>
+                    </div>
+
+                    <a href="#records" class="view-link">View All →</a>
+                </div>
+
+                <div class="records-table">
+
+                    <div class="record-row record-header">
+                        <span>DOCUMENT</span>
+                        <span>CATEGORY</span>
+                        <span>DATE</span>
+                        <span>STATUS</span>
+                    </div>
+
+                    <div class="record-row">
+                        <span>📄 Blood Test Report</span>
+                        <span>Lab Report</span>
+                        <span>12 Nov 2026</span>
+                        <span class="status-badge">Uploaded</span>
+                    </div>
+
+                    <div class="record-row">
+                        <span>📄 Ultrasound Report</span>
+                        <span>Scan Report</span>
+                        <span>08 Nov 2026</span>
+                        <span class="status-badge">Uploaded</span>
+                    </div>
+
+                    <div class="record-row">
+                        <span>📄 Prescription</span>
+                        <span>Prescription</span>
+                        <span>05 Nov 2026</span>
+                        <span class="status-badge">Uploaded</span>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- SMART FINDER -->
+            <section class="dashboard-section" id="finder">
+                <div class="finder-banner">
+                    <div>
+                        <span class="dashboard-label">SMART MEDICAL INFORMATION FINDER</span>
+                        <h2>Find your medical records easily.</h2>
+                        <p>
+                            Enter a health concern to search through
+                            your uploaded medical documents.
+                        </p>
+                    </div>
+
+                    <div class="finder-symbol">⌕</div>
+
+                    <form class="finder-search" onsubmit="searchRecords(event)">
+                        <input type="text" id="healthConcern"
+                            placeholder="Example: Abdominal pain" required>
+                        <button type="submit">Search Records →</button>
+                    </form>
+
+                    <div id="searchMessage" class="search-message"></div>
+                    <div id="searchResults"></div>
+                </div>
+            </section>
+
+<!-- UPLOAD MEDICAL REPORTS SECTION -->
+
+<section class="dashboard-section" id="upload">
+
+    <div class="section-heading">
+        <span class="dashboard-label">MY HEALTH RECORDS</span>
+        <h2>Upload Medical Reports</h2>
+        <p>Keep your medical documents organized in one place.</p>
+    </div>
+
+    <div class="upload-box">
+
+        <div class="upload-icon">📁</div>
+
+        <h3>Select Your Medical Report</h3>
+
+        <p>Choose a PDF or image from your device.</p>
+
+        <input
+            type="file"
+            id="medicalFile"
+            accept=".pdf,.jpg,.jpeg,.png"
+        >
+
+        <button type="button" onclick="uploadMedicalFile()">
+            Upload Report
+        </button>
+
+        <p id="uploadMessage"></p>
+
+    </div>
+
+</section>
+
+
+            
+<!-- QR SECTION -->
+<section class="dashboard-section" id="qr">
+    <div class="qr-banner">
+        <div>
+            <span class="dashboard-label">DIGITAL HEALTH ACCESS</span>
+
+            <h2>Your Health QR</h2>
+
+            <p>
+                Generate your personal QR code to demonstrate
+                secure sharing of selected health information.
+            </p>
+
+            <button onclick="generateHealthQR()" class="dashboard-button">
+                Generate My QR →
+            </button>
+
+            <p id="qrMessage"></p>
+        </div>
+
+        <div class="qr-placeholder">
+            <div id="qrCode"></div>
+            <small>YOUR HEALTH QR</small>
+        </div>
+    </div>
+</section>
+
+            <!-- DOCTOR CONNECT -->
+            <section class="dashboard-section" id="doctor">
+                <div class="simple-feature-card">
+                    <span>⚕</span>
+                    <div>
+                        <h2>Doctor Connect</h2>
+                        <p>Share selected medical documents with your doctor.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- EMERGENCY -->
+            <section class="dashboard-section" id="emergency">
+                <div class="simple-feature-card emergency-card">
+                    <span>♡</span>
+                    <div>
+                        <h2>Emergency Readiness</h2>
+                        <p>Keep your essential health details and emergency contacts organized.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- FAMILY -->
+            <section class="dashboard-section" id="family">
+                <div class="simple-feature-card">
+                    <span>♧</span>
+                    <div>
+                        <h2>Family Health Circle</h2>
+                        <p>Organize health profiles for family members with permission.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TIMELINE -->
+            <section class="dashboard-section" id="timeline">
+                <div class="simple-feature-card">
+                    <span>◷</span>
+                    <div>
+                        <h2>Medical Journey Timeline</h2>
+                        <p>See your medical records in chronological order.</p>
+                    </div>
+                </div>
+            </section>
+
+            <footer class="dashboard-footer">
+                © 2026 MediBridge | Your Health, Connected.
+            </footer>
+
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,210 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MediBridge - Your Health, Connected</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- SPLASH SCREEN -->
+    <div class="splash-screen" id="splash">
+        <div class="splash-content">
+            <div class="logo-symbol">
+                <svg viewBox="0 0 100 100" aria-label="MediBridge logo">
+                    <path d="M50 88 C38 77 8 55 8 32 C8 8 39 5 50 28 C61 5 92 8 92 32 C92 55 62 77 50 88Z"
+                          fill="url(#heartGradient)"/>
+                    <path d="M50 20 V67 M27 43 H73"
+                          stroke="white" stroke-width="10" stroke-linecap="round"/>
+                    <path d="M9 64 C26 91 71 75 88 24"
+                          fill="none" stroke="#12C5C4" stroke-width="5" stroke-linecap="round"/>
+                    <defs>
+                        <linearGradient id="heartGradient" x1="0" y1="0" x2="1" y2="1">
+                            <stop offset="0%" stop-color="#13C7C4"/>
+                            <stop offset="100%" stop-color="#07558C"/>
+                        </linearGradient>
+                    </defs>
+                </svg>
+            </div>
+
+            <h1 class="splash-title">Medi<span>Bridge</span></h1>
+            <p>Your Health, Connected.</p>
+            <div class="loading-bar"><span></span></div>
+            <small>Loading your health journey...</small>
+        </div>
+    </div>
+
+    <!-- MAIN WEBSITE -->
+    <div class="main-website" id="mainWebsite">
+
+        <!-- NAVIGATION -->
+        <header class="navbar">
+            <a href="#" class="brand">
+                <span class="brand-icon">✚</span>
+                Medi<span>Bridge</span>
+            </a>
+
+            <nav>
+                <a href="#home">Home</a>
+                <a href="#about">About</a>
+                <a href="#services">Services</a>
+                <a href="#contact">Contact</a>
+            </nav>
+   <div class="nav-buttons">
+       <button class="login-btn"
+           onclick="window.location.href='login.html'">
+        Login
+       </button>
+
+       <button class="signup-btn"
+           onclick="window.location.href='register.html'">
+        Sign Up
+        </button>
+    </div>
+            
+        </header>
+
+        <!-- HERO SECTION -->
+        <section class="hero" id="home">
+            <div class="hero-text">
+                <span class="welcome-label">WELCOME TO MEDIBRIDGE</span>
+
+                <h1>Your Health.<br>
+                    <span>All Connected.</span>
+                </h1>
+
+                <p>
+                    Keep your medical records organized, find important
+                    health information easily and connect with your
+                    doctor whenever you need.
+                </p>
+
+                <div class="hero-buttons">
+                    <button class="primary-btn"
+                         onclick="window.location.href='login.html'">
+                         Get Started <span>→</span>
+                    </button>
+                    <a href="#services" class="secondary-btn">Explore Services</a>
+                </div>
+
+                <div class="hero-note">
+                    <span>♥</span> Your personal health companion
+                </div>
+            </div>
+
+            <div class="hero-image">
+                <img
+                    src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?w=900&auto=format&fit=crop&q=85"
+                    alt="Healthcare professional">
+                <div class="image-card">
+                    <span class="card-icon">✚</span>
+                    <div>
+                        <strong>Your health matters</strong>
+                        <small>One place for your health journey</small>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ABOUT SECTION -->
+        <section class="about-section" id="about">
+            <div class="section-heading">
+                <span>ABOUT MEDIBRIDGE</span>
+                <h2>Bringing your health information together</h2>
+                <p>
+                    MediBridge makes it easier to organize medical records,
+                    find relevant reports and share information with
+                    healthcare professionals.
+                </p>
+            </div>
+
+            <div class="about-stats">
+                <div>
+                    <strong>01</strong>
+                    <p>Organize your records</p>
+                </div>
+                <div>
+                    <strong>02</strong>
+                    <p>Find information easily</p>
+                </div>
+                <div>
+                    <strong>03</strong>
+                    <p>Connect with doctors</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SERVICES SECTION -->
+        <section class="services-section" id="services">
+            <div class="section-heading">
+                <span>WHAT WE OFFER</span>
+                <h2>Healthcare made more connected</h2>
+                <p>Explore the services available through MediBridge.</p>
+            </div>
+
+            <div class="service-grid">
+                <article class="service-card">
+                    <div class="service-icon">📁</div>
+                    <h3>Personal Health Hub</h3>
+                    <p>Keep your medical reports and prescriptions organized.</p>
+                </article>
+
+                <article class="service-card">
+                    <div class="service-icon">🔎</div>
+                    <h3>Smart Record Finder</h3>
+                    <p>Find potentially relevant records using a health concern.</p>
+                </article>
+
+                <article class="service-card">
+                    <div class="service-icon">▦</div>
+                    <h3>My Health QR</h3>
+                    <p>Access your digital health-sharing QR from your account.</p>
+                </article>
+
+                <article class="service-card">
+                    <div class="service-icon">👨‍⚕️</div>
+                    <h3>Doctor Connect</h3>
+                    <p>Share selected medical records securely with doctors.</p>
+                </article>
+
+                <article class="service-card">
+                    <div class="service-icon">🩺</div>
+                    <h3>Emergency Mode</h3>
+                    <p>Quickly access permitted essential health information.</p>
+                </article>
+
+                <article class="service-card">
+                    <div class="service-icon">👨‍👩‍👧</div>
+                    <h3>Family Health Circle</h3>
+                    <p>Organize family health records with permission.</p>
+                </article>
+            </div>
+        </section>
+
+        <!-- CONTACT SECTION -->
+        <section class="contact-section" id="contact">
+            <h2>Your health journey starts here.</h2>
+            <p>Stay organized. Stay connected. Stay informed.</p>
+            <button class="primary-btn" onclick="showLoginMessage()">
+                Get Started →
+            </button>
+        </section>
+
+        <footer>
+            <a href="#home" class="brand">
+                <span class="brand-icon">✚</span>
+                Medi<span>Bridge</span>
+            </a>
+            <p>© 2026 MediBridge. Your Health, Connected.</p>
+        </footer>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
