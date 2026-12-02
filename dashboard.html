@@ -289,6 +289,7 @@
             
 <!-- QR SECTION -->
 <section class="dashboard-section" id="qr">
+
     <div class="qr-banner">
         <div>
             <span class="dashboard-label">DIGITAL HEALTH ACCESS</span>
@@ -311,6 +312,106 @@
             <div id="qrCode"></div>
             <small>YOUR HEALTH QR</small>
         </div>
+    </div>
+</section>
+        
+<!-- DOCTOR CONNECT SECTION -->
+<section class="dashboard-section" id="doctor">
+    <div class="section-heading">
+        <span class="dashboard-label">CONNECT WITH CARE</span>
+        <h2>Doctor Connect</h2>
+        <p>
+            Organize your medical information and prepare
+            selected records for your doctor.
+        </p>
+    </div>
+
+    <div class="doctor-container">
+        <div class="doctor-card">
+            <div class="doctor-icon">👨‍⚕️</div>
+
+            <h3>Share Medical Information</h3>
+
+            <p>
+                Select the information you want to include
+                in your doctor visit summary.
+            </p>
+
+            <label>Your Name</label>
+            <input type="text" id="patientName"
+                placeholder="Enter patient name">
+
+            <label>Doctor's Name</label>
+            <input type="text" id="doctorName"
+                placeholder="Enter doctor's name">
+
+            <label>Reason for Visit</label>
+            <textarea id="visitReason"
+                placeholder="Enter reason for consultation"></textarea>
+
+            <h4>Select Records to Include</h4>
+
+            <label>
+                <input type="checkbox" id="bloodReport">
+                Blood Test Report
+            </label>
+
+            <label>
+                <input type="checkbox" id="scanReport">
+                Scan Report
+            </label>
+
+            <label>
+                <input type="checkbox" id="prescription">
+                Prescription Report
+            </label>
+
+            <button onclick="prepareDoctorSummary()"
+                class="dashboard-button">
+                Prepare Doctor Summary →
+            </button>
+
+            <div id="doctorSummary"></div>
+        </div>
+    </div>
+</section>
+
+<!-- EMERGENCY MODE -->
+<section class="dashboard-section" id="emergency">
+
+    <div class="section-heading">
+        <span class="dashboard-label">QUICK HEALTH ACCESS</span>
+        <h2>Emergency Mode</h2>
+        <p>Keep important emergency information organized.</p>
+    </div>
+
+    <div class="emergency-card">
+        <div class="emergency-icon">🚑</div>
+
+        <h3>Emergency Health Summary</h3>
+
+        <label>Patient Name</label>
+        <input type="text" id="emergencyName"
+            placeholder="Enter patient name">
+
+        <label>Emergency Contact Name</label>
+        <input type="text" id="emergencyContact"
+            placeholder="Enter contact name">
+
+        <label>Emergency Contact Number</label>
+        <input type="tel" id="emergencyPhone"
+            placeholder="Enter contact number">
+
+        <label>Important Medical Notes</label>
+        <textarea id="emergencyNotes"
+            placeholder="Enter sample information"></textarea>
+
+        <button type="button" onclick="saveEmergencyInfo()"
+            class="dashboard-button">
+            Save Emergency Summary
+        </button>
+
+        <div id="emergencyResult"></div>
     </div>
 </section>
 
@@ -347,6 +448,102 @@
                 </div>
             </section>
 
+<!-- FAMILY HEALTH CIRCLE -->
+<section class="dashboard-section" id="family">
+
+    <div class="section-heading">
+        <span class="dashboard-label">FAMILY CARE</span>
+        <h2>Family Health Circle</h2>
+        <p>Organize family health profiles in one place.</p>
+    </div>
+
+    <div class="family-card">
+
+        <div class="family-icon">👨‍👩‍👧‍👦</div>
+
+        <h3>Add Family Member</h3>
+
+        <label>Family Member Name</label>
+        <input type="text" id="familyName"
+            placeholder="Enter name">
+
+        <label>Relationship</label>
+        <select id="familyRelation">
+            <option value="">Select relationship</option>
+            <option value="Father">Father</option>
+            <option value="Mother">Mother</option>
+            <option value="Brother">Brother</option>
+            <option value="Sister">Sister</option>
+            <option value="Grandparent">Grandparent</option>
+            <option value="Other">Other</option>
+        </select>
+
+        <button type="button" onclick="addFamilyMember()"
+            class="dashboard-button">
+            Add Family Member →
+        </button>
+
+        <h3>Family Members</h3>
+
+        <div id="familyList"></div>
+
+    </div>
+
+</section>
+<!-- MEDICAL JOURNEY TIMELINE -->
+<section class="dashboard-section" id="timeline">
+    <div class="section-heading">
+        <span class="dashboard-label">YOUR HEALTH JOURNEY</span>
+        <h2>Medical Journey Timeline</h2>
+        <p>View important medical activities in one place.</p>
+    </div>
+
+    <div class="timeline-card">
+        <h3>Add a Timeline Event</h3>
+
+        <label>Event Title</label>
+        <input type="text" id="timelineTitle"
+               placeholder="Example: Blood Test">
+
+        <label>Event Date</label>
+        <input type="date" id="timelineDate">
+
+        <label>Description</label>
+        <textarea id="timelineDescription"
+                  placeholder="Enter a short description"></textarea>
+
+        <button type="button" onclick="addTimelineEvent()"
+                class="dashboard-button">
+            Add to Timeline →
+        </button>
+
+        <h3>My Medical History</h3>
+        <div id="timelineList"></div>
+    </div>
+</section>
+<!-- NOTIFICATIONS -->
+<section class="dashboard-section" id="notifications">
+    <div class="section-heading">
+        <span class="dashboard-label">STAY UPDATED</span>
+        <h2>Notifications</h2>
+        <p>View important updates about your MediBridge activities.</p>
+    </div>
+
+    <div class="notification-card">
+        <h3>Recent Notifications</h3>
+        <div id="notificationList">
+            <div class="record-card">
+                <h3>Welcome to MediBridge!</h3>
+                <p>Your health dashboard is ready to use.</p>
+            </div>
+        </div>
+
+        <button type="button" class="dashboard-button"
+                onclick="addDemoNotification()">
+            Add Demo Notification
+        </button>
+    </div>
+</section>
             <!-- TIMELINE -->
             <section class="dashboard-section" id="timeline">
                 <div class="simple-feature-card">
